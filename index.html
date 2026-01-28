@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Cours du jour</title>
+
+<style>
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f4faf8;
+}
+
+.widget {
+  width: 330px;
+  min-height: 330px;
+  background: linear-gradient(145deg, #e8f5f2, #ffffff);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+  border: 2px solid #cce7e2;
+}
+
+.title {
+  text-align: center;
+  font-size: 1.25em;
+  font-weight: 700;
+  color: #2b7a78;
+}
+
+.date {
+  text-align: center;
+  color: #5fa8a3;
+  margin-bottom: 14px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+li {
+  background: #f0fbf9;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #d6efea;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #3aa6a1;
+}
+
+.empty {
+  text-align: center;
+  color: #8bbcb8;
+  margin-top: 40px;
+  font-style: italic;
+}
+</style>
+</head>
+
+<body>
+<div class="widget">
+  <div class="title">📚 Cours du jour</div>
+  <div class="date" id="date"></div>
+  <ul id="courseList"></ul>
+  <div class="empty" id="empty" style="display:none;">Repos aujourd’hui 🌿</div>
+</div>
+
+<script>
+const planning = {
+
+"2026-01-26": [
+"Biostat : Intro métrologie et biométrie",
+"Biostat : Probabilités élémentaires",
+"Biostat : Probabilités conditionnelles",
+"Biostat : Variables aléatoires discrètes et continues",
+"Biostat : Essai clinique",
+"QCM Biostat / révision light"
+],
+
+"2026-01-27": [
+"Statistiques descriptives",
+"Statistiques déductives",
+"Épidémiologie analytique",
+"Santé publique : Concepts",
+"Santé publique : Protection sociale"
+],
+
+"2026-01-28": [
+"Anatomie : Introduction",
+"Anatomie : Tête et cou",
+"Bases du crâne",
+"Cavités et glandes",
+"Vertèbre cervicale",
+"Système nerveux végétatif",
+"SNC partie 1",
+"SNC suite + Organes des sens (intro)",
+"QCM Anatomie / révision light"
+],
+
+"2026-01-29": [
+"IA : Introduction",
+"IA et santé (partie 1)",
+"IA et santé (suite)",
+"QCM IA / méthodologie"
+],
+
+"2026-01-30": [
+"Microbiologie : Introduction à la virologie",
+"Microbiologie : VIH",
+"Microbiologie : Grippes",
+"Microbiologie : Herpès"
+],
+
+"2026-01-31": [
+"Anatomie : SNC (suite)",
+"Anatomie : Organes des sens",
+"Santé numérique : Données de santé",
+"Santé numérique : Bases du traitement de l’information",
+"Santé numérique : Informatisation du dossier patient",
+"Biostat : Analyse de survie"
+],
+
+"2026-02-02": [
+"Biostat : Modèles multivariés",
+"Biostat : Tests diagnostiques",
+"Biostat : Épidémiologie analytique (suite)",
+"Biostat : Statistiques déductives (suite)",
+"Biostat : Matrices",
+"Biostat : Équations différentielles",
+"Biostat : Épidémiologie descriptives",
+"QCM Biostat / Stats"
+],
+
+"2026-02-03": [
+"Santé publique : Promotion de la santé",
+"Santé publique : Réseaux de santé",
+"Santé publique : Surveillance des maladies infectieuses",
+"Santé environnementale : Introduction",
+"Santé environnementale : Nutrition et réchauffement climatique"
+],
+
+"2026-02-04": [
+"Anatomie : Appareil cardio-vasculaire",
+"Anatomie : Appareil respiratoire",
+"Anatomie : Appareil digestif (généralités + estomac)",
+"Anatomie : Intestin",
+"Anatomie : Foie",
+"Anatomie : Appareil urinaire",
+"QCM Anatomie / révision light"
+],
+
+"2026-02-05": [
+"IA : Méthodologie (suite)",
+"Santé numérique : Système d’information en santé",
+"Santé numérique : Interopérabilité",
+"Santé numérique : Entrepôt de données"
+],
+
+"2026-02-06": [
+"Microbiologie : Bactériologie (structure et classification)",
+"Microbiologie : Évaluation activité antibactérienne",
+"Microbiologie : Antibiotiques",
+"Microbiologie : Parasitologie",
+"Microbiologie : Virologie complément"
+],
+
+"2026-02-07": [
+"Anatomie : Membre supérieur",
+"Anatomie : Membre inférieur",
+"Santé numérique : Cybersécurité",
+"Santé numérique : Protection des données"
+],
+
+"2026-02-09": [
+"Anatomie : Tégument",
+"Anatomie : Appareil digestif (suite)",
+"Anatomie : Appareil génital masculin",
+"Anatomie : Appareil génital féminin (partiel)",
+"QCM Anatomie"
+],
+
+"2026-02-10": [
+"Anatomie : AGF (suite)",
+"Microbiologie : Virologie complément",
+"Microbiologie : Bactériologie (fin)",
+"QCM Microbiologie"
+],
+
+"2026-02-11": [
+"Embryologie : Introduction",
+"Embryologie : Semaine 1",
+"Embryologie : Semaine 2",
+"Embryologie : Semaine 3",
+"Embryologie : Semaine 4",
+"Embryologie : Epiblaste",
+"Embryologie : Mésoblaste",
+"QCM Embryologie"
+],
+
+"2026-02-12": [
+"Embryologie : Entoblaste",
+"Embryologie : Organogenèse",
+"Embryologie : 2e mois",
+"Embryologie : 3e mois à la délivrance",
+"Embryologie : Neurulation + membres + vertèbres",
+"QCM Embryologie"
+],
+
+"2026-02-13": [
+"Histologie : Préparation",
+"Histologie : Introduction",
+"Histologie : Tissu conjonctif",
+"Ostéogenèse",
+"Tissu osseux"
+],
+
+"2026-02-14": [
+"Histologie : Tissu cartilagineux",
+"Tissu musculaire strié",
+"Tissu musculaire cardiaque",
+"Tissu musculaire lisse",
+"Épithélium de revêtement",
+"Épithélium glandulaire",
+"Tissu vasculaire",
+"Tissu circulant"
+],
+
+"2026-02-16": [
+"Histologie : Tissu cutané",
+"Histologie : Tissu nerveux",
+"Tissu glial",
+"Méninges",
+"Parenchyme nerveux",
+"Maïeutique : Développement placentaire",
+"Maïeutique : Sécrétion hormonale",
+"Maïeutique : Modifications physiologiques (1 & 2)",
+"QCM Maïeutique"
+],
+
+"2026-02-17": [
+"Maïeutique : Modifications physiologiques (partie 3)",
+"Pharmacie : Opérations pharmaceutiques (1 & 2)",
+"Chimie thérapeutique (début)",
+"QCM Pharmacie / Chimie"
+],
+
+"2026-02-18": [
+"Chimie thérapeutique (fin)",
+"Plantes (parties 1 & 2)",
+"Kiné : Introduction cardio-respiratoire",
+"Kiné : Musculo-squelettique",
+"Kiné : Neurorééducation",
+"Odontologie : Introduction",
+"Odontogenèse",
+"QCM Kiné / Odonto"
+],
+
+"2026-02-19": [
+"Odontologie : Dentinogenèse",
+"Odontologie : Amélogenèse",
+"Odontologie : Appareil pharyngé",
+"Formation du squelette crânien",
+"Mastication",
+"Sensibilité dentinaire"
+],
+
+"2026-02-20": [
+"Révisions générales",
+"QCM : Histologie",
+"QCM : Embryologie",
+"QCM : Biostat",
+"QCM : Anatomie",
+"QCM : Microbiologie",
+"QCM : IA"
+],
+
+"2026-02-21": [
+"Odontologie : Rattrapage",
+"Révisions Kiné / Maïeutique / Pharmacie",
+"Synthèse UE 3 / 4 / 5",
+"QCM final"
+]
+
+};
+
+const today = new Date();
+const yyyy = today.getFullYear();
+const mm = String(today.getMonth()+1).padStart(2,"0");
+const dd = String(today.getDate()).padStart(2,"0");
+const key = `${yyyy}-${mm}-${dd}`;
+
+document.getElementById("date").innerText =
+today.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+
+const list = document.getElementById("courseList");
+const empty = document.getElementById("empty");
+
+if (!planning[key]) {
+  empty.style.display = "block";
+} else {
+  planning[key].forEach(course => {
+    const li = document.createElement("li");
+    const cb = document.createElement("input");
+    cb.type = "checkbox";
+    const storageKey = key + course;
+    cb.checked = localStorage.getItem(storageKey) === "true";
+    cb.onchange = () => localStorage.setItem(storageKey, cb.checked);
+    li.appendChild(cb);
+    li.appendChild(document.createTextNode(course));
+    list.appendChild(li);
+  });
+}
+</script>
+</body>
+</html>
